@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Genre {
+  FEMME
+  HOMME
+}
+
+enum CategorieMesure {
+  CORSAGE
+  JUPE
+  PANTALON
+  AUTRE
+}
+
+enum StatutCommande {
+  EN_COURS
+  LIVREE
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  nom       String
+  createdAt DateTime   @default(now())
+  clients   Client[]
+  commandes Commande[]
+}
+
+model Client {
+  id        Int        @id @default(autoincrement())
+  nom       String
+  prenom    String?
+  code      String?
+  telephone String?
+  adresse   String?
+  genre     Genre      @default(FEMME)
+  notes     String?
+  userId    Int
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mesures   Mesure[]
+  commandes Commande[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Mesure {
+  id        Int             @id @default(autoincrement())
+  categorie CategorieMesure @default(AUTRE)
+  nom       String
+  valeur    Float
+  clientId  Int
+  client    Client          @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  updatedAt DateTime        @updatedAt
+
+  @@unique([clientId, categorie, nom])
+}
+
+model Commande {
+  id         Int            @id @default(autoincrement())
+  habit      String
+  prix       Int
+  avance     Int            @default(0)
+  dateLimite DateTime
+  urgent     Boolean        @default(false)
+  statut     StatutCommande @default(EN_COURS)
+  clientId   Int
+  client     Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  userId     Int
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}

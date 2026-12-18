@@ -1,0 +1,34 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Variables d'environnement (secrets / config locale)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Skills/docs d'agents IA installés par le CLI Prisma (régénérables, gros volume)
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
